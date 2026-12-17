@@ -5,24 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Little Book for Alena Shofa El Qolbi • January 23, 2027</title>
 
-    <!-- Tailwind CSS -->
+   
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Playfair Display, Lora, Plus Jakarta Sans & Caveat -->
+  
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Lucide Icons -->
+    
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Canvas Confetti -->
+   
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
-        /* =========================================================
-           BOOKISH SCRAPBOOK & POLAROID COLOR PALETTE (OPTION C)
-           ========================================================= */
+      
         :root {
             --paper-bg: #FAF6F0;
             --paper-card: #FFFDF9;
@@ -49,12 +47,12 @@
             scroll-behavior: smooth;
         }
 
-        /* Typography Classes */
+     
         .font-display { font-family: 'Playfair Display', serif; }
         .font-literary { font-family: 'Lora', serif; }
         .font-hand { font-family: 'Caveat', cursive; }
 
-        /* Clothbound Hardcover Book Styling (Opening Screen) */
+     
         .book-cover {
             background: linear-gradient(145deg, #9C5243 0%, #73372B 100%);
             box-shadow:
@@ -81,7 +79,7 @@
             box-shadow: inset 0 0 0 4px rgba(115, 55, 43, 0.45), inset 0 0 0 5px rgba(238, 207, 154, 0.32);
         }
 
-        /* Paper Scrapbook Card */
+      
         .paper-card {
             background-color: var(--paper-card);
             border: 1px solid var(--paper-border);
@@ -89,7 +87,7 @@
             border-radius: 14px;
         }
 
-        /* Washi Tape Effect */
+       
         .washi-tape {
             position: absolute;
             top: -11px;
@@ -104,7 +102,7 @@
             z-index: 10;
         }
 
-        /* Polaroid Card */
+       
         .polaroid-card {
             background: #FFFFFF;
             padding: 12px 12px 28px 12px;
@@ -119,7 +117,7 @@
             z-index: 20;
         }
 
-        /* Lined Stationery Paper for Birthday Letter */
+        
         .stationery-paper {
             background-color: #FFFDF9;
             background-image: repeating-linear-gradient(
@@ -133,7 +131,7 @@
             box-shadow: 0 14px 35px rgba(44, 36, 30, 0.08);
         }
 
-        /* Perforated Ticket Cutouts */
+       
         .voucher-ticket {
             position: relative;
             background: #FFFDF9;
@@ -154,7 +152,7 @@
         .voucher-ticket::before { left: -14px; }
         .voucher-ticket::after { right: -14px; }
 
-        /* Redeemed Stamp Animation */
+       
         .redeemed-stamp {
             transform: rotate(-10deg) scale(1.6);
             opacity: 0;
@@ -165,7 +163,7 @@
             opacity: 1;
         }
 
-        /* Vinyl Spin Animation */
+      
         @keyframes slowSpin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -177,7 +175,7 @@
             animation-play-state: paused;
         }
 
-        /* Smooth Fade In */
+       
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(18px); }
             to { opacity: 1; transform: translateY(0); }
@@ -186,7 +184,7 @@
             animation: fadeUp 0.7s ease-out forwards;
         }
 
-        /* Floating Particles */
+       
         @keyframes floatParticle {
             0% { transform: translateY(0) scale(0.85); opacity: 1; }
             100% { transform: translateY(-115px) scale(1.25); opacity: 0; }
@@ -202,17 +200,15 @@
 </head>
 <body class="antialiased selection:bg-[#B86B5B] selection:text-white">
 
-    <!-- FILE AUDIO LAGU ASLI (Taruh file bernama lagu.mp3 di folder yang sama dengan index.html) -->
+    
     <audio id="bg-song" src="lagu.mp3?=v2" loop preload="auto"></audio>
 
-    <!-- =================================================================
-         1. INTERACTIVE HARDCOVER BOOK OPENING SCREEN
-         ================================================================= -->
+   
     <section id="book-cover-screen" class="min-h-screen flex flex-col items-center justify-center px-4 py-10 transition-opacity duration-700">
         <div class="max-w-md w-full book-cover p-6 sm:p-8 text-center text-[#FBF5EC]">
             <div class="gold-foil-frame rounded-lg p-6 sm:p-8 flex flex-col items-center justify-between min-h-[480px]">
 
-                <!-- Top Edition Date -->
+              
                 <div class="space-y-2">
                     <span class="inline-block text-[11px] uppercase tracking-[0.25em] text-[#EECF9A] border-b border-[#EECF9A]/40 pb-1">
                         January 23, 2027 • Special Edition
@@ -222,7 +218,7 @@
                     </p>
                 </div>
 
-                <!-- Main Book Title -->
+            
                 <div class="my-6 space-y-4">
                     <div class="w-12 h-12 mx-auto rounded-full bg-[#EECF9A]/15 border border-[#EECF9A]/40 flex items-center justify-center text-[#EECF9A]">
                         <i data-lucide="book-open" class="w-6 h-6"></i>
@@ -240,7 +236,7 @@
                     </p>
                 </div>
 
-                <!-- Open Book Button & Author Signature -->
+               
                 <div class="w-full space-y-5">
                     <button onclick="openScrapbook(event)" class="w-full py-3.5 px-6 rounded-lg bg-[#EECF9A] hover:bg-[#F5DCA9] text-[#4A1E1B] font-bold text-sm sm:text-base shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer">
                         <span>Tap to Open Chapter I</span>
@@ -256,12 +252,10 @@
     </section>
 
 
-    <!-- =================================================================
-         2. MAIN SCRAPBOOK VIEW (Revealed after tapping book cover)
-         ================================================================= -->
+ 
     <div id="scrapbook-wrapper" class="hidden">
 
-        <!-- FIXED TOP LITERARY BOOKMARK NAVIGATION BAR -->
+       
         <nav class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#E6DCCF] px-3 sm:px-6 py-3 shadow-sm">
             <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5">
                 <button onclick="showBookCover()" class="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-[#B86B5B] hover:opacity-80 cursor-pointer" title="Lihat sampul buku lagi">
@@ -280,10 +274,10 @@
             </div>
         </nav>
 
-        <!-- MAIN CONTENT CONTAINER -->
+   
         <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-12">
 
-            <!-- HERO GREETING BANNER -->
+        
             <header class="paper-card p-6 sm:p-10 text-center relative overflow-hidden">
                 <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#5F735D] bg-[#5F735D]/10 px-3.5 py-1.5 rounded-full mb-3">
                     Birthday Keepsake • January 23, 2027
@@ -298,14 +292,12 @@
             </header>
 
 
-            <!-- =============================================================
-                 PROLOGUE: SOUNDTRACK NOTE (PENJELASAN KENAPA LAGU INI DIPUTAR)
-                 ============================================================= -->
+         
             <section id="soundtrack" class="paper-card p-6 sm:p-9 relative scroll-mt-20 border-l-4 border-l-[#B86B5B]">
                 <div class="washi-tape" style="background-color: rgba(184, 107, 91, 0.28);"></div>
 
                 <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
-                    <!-- Piringan Hitam Mini Interaktif -->
+                 
                     <button onclick="toggleMusic()" class="shrink-0 relative w-20 h-20 rounded-full bg-[#2C241E] border-4 border-[#E6DCCF] shadow-md flex items-center justify-center cursor-pointer group" title="Klik untuk Play / Pause lagu">
                         <div id="vinyl-disc" class="w-full h-full rounded-full flex items-center justify-center vinyl-spin">
                             <div class="w-8 h-8 rounded-full bg-[#B86B5B] border-2 border-[#EECF9A] flex items-center justify-center text-[#FFFDF9]">
@@ -314,7 +306,7 @@
                         </div>
                     </button>
 
-                    <!-- Catatan Tentangnya -->
+                  
                     <div class="text-center sm:text-left space-y-2">
                         <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#B86B5B]">
                             <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
@@ -331,9 +323,7 @@
             </section>
 
 
-            <!-- =============================================================
-                 SECTION 1: OUR STORY — TABLE OF CONTENTS & CHAPTERS
-                 ============================================================= -->
+          
             <section id="story" class="paper-card p-6 sm:p-10 scroll-mt-20">
                 <div class="mb-8">
                     <span class="text-xs font-bold uppercase tracking-widest text-[#B86B5B] bg-[#B86B5B]/10 px-3 py-1 rounded-full">
@@ -409,9 +399,7 @@
             </section>
 
 
-            <!-- =============================================================
-                 SECTION 2: DIGITAL SCRAPBOOK / POLAROID WALL (4 CARDS)
-                 ============================================================= -->
+        
             <section id="moments" class="paper-card p-6 sm:p-10 scroll-mt-20">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
                     <div>
@@ -492,9 +480,7 @@
             </section>
 
 
-            <!-- =============================================================
-                 SECTION 3: "OPEN WHEN..." BOOKMARKS
-                 ============================================================= -->
+        
             <section id="open-when" class="paper-card p-6 sm:p-10 scroll-mt-20">
                 <span class="text-xs font-bold uppercase tracking-widest text-[#B86B5B] bg-[#B86B5B]/10 px-3 py-1 rounded-full">
                     Paper Envelopes
@@ -552,9 +538,6 @@
             </section>
 
 
-            <!-- =============================================================
-                 SECTION 4: BIRTHDAY VOUCHERS (REDEEMABLE ANYTIME)
-                 ============================================================= -->
             <section id="vouchers" class="paper-card p-6 sm:p-10 scroll-mt-20">
                 <span class="text-xs font-bold uppercase tracking-widest text-[#5F735D] bg-[#5F735D]/10 px-3 py-1 rounded-full">
                     Lifetime Passes
@@ -622,9 +605,7 @@
             </section>
 
 
-            <!-- =============================================================
-                 SECTION 5: A BIRTHDAY LETTER FOR JANUARY 23, 2027
-                 ============================================================= -->
+         
             <section id="letter" class="stationery-paper rounded-xl p-6 sm:p-11 relative scroll-mt-20">
                 <div class="flex items-center justify-between border-b border-[#E6DCCF] pb-4 mb-6">
                     <span class="text-xs font-bold uppercase tracking-widest text-[#B86B5B]">
@@ -692,9 +673,7 @@
     </div>
 
 
-    <!-- =================================================================
-         MODAL POPUP FOR "OPEN WHEN..." LETTERS
-         ================================================================= -->
+
     <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
         <div class="paper-card max-w-md w-full p-6 sm:p-8 relative animate-fade-up">
             <button onclick="closeModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-[#F3EAE0] text-[#63564C] cursor-pointer" aria-label="Close letter">
@@ -717,19 +696,14 @@
     </div>
 
 
-    <!-- =================================================================
-         JAVASCRIPT INTERACTIVITY & AUDIO PLAYER
-         ================================================================= -->
+
     <script>
-        // GANTI DENGAN NOMOR WHATSAPP KAMU (format 628xxx tanpa tanda + atau spasi)
         const ALWIN_WHATSAPP = "621211438674";
 
         // Initialize Lucide Icons
         lucide.createIcons();
 
-        // =============================================================
-        // AUDIO SYSTEM (Utama: lagu.mp3 | Cadangan: Kotak Musik Lembut)
-        // =============================================================
+    
         const bgSong = document.getElementById('bg-song');
         let isPlaying = false;
         let usingFallbackSynth = false;
@@ -786,7 +760,6 @@
                 usingFallbackSynth = false;
                 updateMusicUI();
             }).catch(() => {
-                // Jika file lagu.mp3 belum ada di folder, jalankan melodi kotak musik otomatis
                 startFallbackSynth();
             });
         }
@@ -825,9 +798,7 @@
             }
         }
 
-        // =============================================================
-        // PARTICLES & INTERACTIONS
-        // =============================================================
+    
         function spawnParticles(x, y, emojis = ['📖', '🤎', '✨', '🤍']) {
             for (let i = 0; i < 6; i++) {
                 const el = document.createElement('div');
@@ -973,7 +944,7 @@
         // 5. Kirim Balasan ke WhatsApp Alwin
         function sendWhatsAppReply() {
             const message = encodeURIComponent(
-                "Hai Alwin! Aku baru aja baca Little Book ulang tahun dari kamu 🥺🤎 Makasih banyak ya!"
+                "Hai sayang!! (sekarang ucapin apa yang kamu mau ucapin ya sayang!)"
             );
             window.open(`https://wa.me/${ALWIN_WHATSAPP}?text=${message}`, '_blank');
         }
